@@ -1,4 +1,3 @@
-# Safety Training
 
 1. Safety mats need to be put away while using the cars in the Robotics arena
 2. Put in Jetson battery.(Jetson requires at least 12V supply and the battery life is approximately 30mins)
@@ -15,15 +14,14 @@ f1tenth_ws/
 ├── log/                            # Build and runtime logs (auto-generated)
 │
 └── src/                            # Source packages
-    ├── f1tenth_control/            # F1/10 control packages
+    ├── f1tenth_control/            # Main package with launch files and Control code
     │
-    ├── f1tenth_system/             # F1/10 system packages
+    ├── f1tenth_system/             # F1tenth system packages
     │
     ├── motion_capture_tracking/    # get pose and odometry data
     │
-    ├── f1tenth_simulator/          # GEM vehicle simulator
-    │
-    └── reference_motion_capture_system/  # Reference implementation (not a dependency)
+    ├── f1tenth_simulator/          # F1tenth simulator with lidar
+        
 ```
 5. Launch Sensors
 ```
