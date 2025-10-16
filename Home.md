@@ -3,10 +3,9 @@ The F1tenth platform is based on the [Roboracer Project](https://f1tenth.readthe
 
 This wiki will cover the following:
 1. [System Overview](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Home/_edit#system-overview)
-2. [Safety Training](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Safety-Training)
-2. [Software Setup](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Software-Setup)
-3. Getting Started
-4. F1tenth Simulator
+2. [Background and Safety](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Background-and-Safety)
+2. [Getting Started](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Getting-Started)
+3. [F1tenth Simulator](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/F1tenth-Simulator)
 
 # System Overview
 The image below represents the flow of information on the F1tenth Autonomous Vehicle System.
