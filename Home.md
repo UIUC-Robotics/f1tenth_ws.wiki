@@ -2,9 +2,10 @@
 The F1tenth platform is based on the [Roboracer Project](https://f1tenth.readthedocs.io/en/foxy_test/getting_started/intro.html). This wiki will help you get started with using the system.
 
 This wiki will cover the following:
-1. Hardware and System Overview
-2. Software Setup
-3. Getting Started (Robotics Arena)
+1. [System Overview](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Home/_edit#system-overview)
+2. [Safety Training](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Safety-Training)
+2. [Software Setup](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Software-Setup)
+3. Getting Started
 4. F1tenth Simulator
 
 # System Overview
