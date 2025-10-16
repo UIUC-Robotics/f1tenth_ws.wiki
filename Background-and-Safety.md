@@ -1,7 +1,5 @@
 
-## 1. When to use Safety Mats?
-> Safety mats are used only for aerial robots and need to be put away while using the cars in the Robotics arena
-## 2. How to use the Jetson battery?
+## 1. How to use the Jetson battery?
 >    * Use the Powder in the bucket near the charger to put out Lithium fires.
 >    * When not actively running the car in the arena plug into monitor and use power from wall outlet
 >    * Jetson requires at least 12V supply and the battery needs to be swapped out every 30mins.
@@ -14,7 +12,7 @@
 >    * Disconnect Jetson from battery mount otherwise battery still drained
 >    * Put everything batteries, cars and mats in their designated places before leaving the arena.
 
-## 3. How to get GUI for the Jetson when running the car?
+## 2. How to get GUI for the Jetson when running the car?
 > * VNC (is installed on the Vicon server and can be used to see the Jetson GUI) 
 > *  Using ssh and X port forwarding 
   ```
@@ -23,7 +21,7 @@
   ```
 > * Launch station on PC for visualization.(Needs docker if you're not using Ubuntu 22) 
 
-## 4. What are the packages I need to install in my ros workspace?  
+## 3. What are the packages I need to install in my ros workspace?  
 ```
 f1tenth_ws/
 ├── build/                          # Build artifacts (auto-generated)
@@ -42,15 +40,15 @@ f1tenth_ws/
     ├── f1tenth_simulator/          # (Only on PC)F1tenth simulator with lidar
         
 ```
-## How to use the Motion Capture System?
+## 4. How to use the Motion Capture System?
     * see https://github.com/UIUC-Robotics/motion_capture_tracking
     • Vicon host ip is (currently) ‘192.168.1.2’ change in motion_capture_tracking config
     • Shutdown VICON completely when done, (go offline in tracker)
     • If markers are not visible, click `Track`
     • If car needs to be re-added to be vicon tracker, face car to window origin is marked with black tape.
 
-## Other Background
-
+## 5. Other Background
+    * Safety mats are used only for aerial robots and need to be put away while using the cars in the Robotics arena
     • Shut down computer internally before unplugging
     • Put away Mats
     • Never change bashrc file
