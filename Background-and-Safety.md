@@ -1,7 +1,7 @@
 
-1. When to use Safety Mats?
+## 1. When to use Safety Mats?
 > Safety mats are used only for aerial robots and need to be put away while using the cars in the Robotics arena
-2. How to use the Jetson battery?
+## 2. How to use the Jetson battery?
 >    * Use the Powder in the bucket near the charger to put out Lithium fires.
 >    * When not actively running the car in the arena plug into monitor and use power from wall outlet
 >    * Jetson requires at least 12V supply and the battery needs to be swapped out every 30mins.
@@ -14,7 +14,7 @@
 >    * Disconnect Jetson from battery mount otherwise battery still drained
 >    * Put everything batteries, cars and mats in their designated places before leaving the arena.
 
-3. How to get GUI for the Jetson when running the car?
+## 3. How to get GUI for the Jetson when running the car?
 > * VNC (is installed on the Vicon server and can be used to see the Jetson GUI) 
 > *  Using ssh and X port forwarding 
   ```
@@ -23,7 +23,7 @@
   ```
 > * Launch station on PC for visualization.(Needs docker if you're not using Ubuntu 22) 
 
-4. What are the packages I need to install in my ros workspace?  
+## 4. What are the packages I need to install in my ros workspace?  
 ```
 f1tenth_ws/
 ├── build/                          # Build artifacts (auto-generated)
@@ -42,28 +42,14 @@ f1tenth_ws/
     ├── f1tenth_simulator/          # (Only on PC)F1tenth simulator with lidar
         
 ```
-5. How to Launch Sensors?
-```
-# Starts all sensors without rviz visualization
-ros2 launch f1tenth_control sensors_launch.py
-# or
-ros2 launch f1tenth_control sensors_launch.py start_cam:=true start_lidar:=true
-# You can get visualization by running
-ros2 launch f1tenth_control sensors_launch.py start_visualization:=true
+## How to use the Motion Capture System?
+    * see https://github.com/UIUC-Robotics/motion_capture_tracking
+    • Vicon host ip is (currently) ‘192.168.1.2’ change in motion_capture_tracking config
+    • Shutdown VICON completely when done, (go offline in tracker)
+    • If markers are not visible, click `Track`
+    • If car needs to be re-added to be vicon tracker, face car to window origin is marked with black tape.
 
-```
-6. How to launch teleop or drive by wire?
-```
-ros2 launch f1tenth_stack bringup_launch.py 
-# or
-ros2 launch f1tenth_stack no_lidar_bringup_launch.py 
-```
-
-
-
-    
-
-## Background
+## Other Background
 
     • Shut down computer internally before unplugging
     • Put away Mats
@@ -77,13 +63,3 @@ ros2 launch f1tenth_stack no_lidar_bringup_launch.py
     • Lidar will not work unless powered by jetson battery (not wall)
     • Hot glue the vicon markers if they fall off
     • Make sure connected to viconrouter wifi
-
-## Motion Capture System
-
-    • Vicon host ip is (currently) ‘192.168.1.2’ change in motion_capture_tracking
-
-    • Shutdown VICON completely when done, (go offline in tracker)
-
-    • If markers are not visible, click `Track`
-
-    • If car needs to be re-added to be vicon tracker, face car to window origin is marked with black tape.
