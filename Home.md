@@ -6,7 +6,7 @@ This wiki will cover the following:
 
 1. [System Overview](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Home/_edit#system-overview)
 2. [Background and Safety](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Background-and-Safety)
-3. Software Setup
+3. [Software Setup](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Software-Setup)
 4. [Getting Started](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Getting-Started)
 5. [F1tenth Simulator](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/F1tenth-Simulator)
 
@@ -23,6 +23,6 @@ The Pit/Host laptop is is your main computer that’s used as remote access to t
 
 # Hardware Overview
 
-`<img src="images/F1TENTH-1536x870.png"
+<img src="images/F1TENTH-1536x870.png"
      alt="System hardware"
-     style="display:block; margin:0 auto; width:50%; height:auto;">`
+     style="display:block; margin:0 auto; width:50%; height:auto;">
