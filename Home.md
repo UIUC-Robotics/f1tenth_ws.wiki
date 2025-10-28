@@ -13,9 +13,8 @@ This wiki will cover the following:
 # System Overview
 
 The image below represents the flow of information on the F1tenth Autonomous Vehicle System.
-`<img src="images/f1tenth_system-1536x864.png"
-     alt="System overview"
-     style="display:block; margin:0 auto; width:50%; height:auto;">`
+
+<img src="images/f1tenth_system-1536x864.png" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;">
 
 The NVIDIA Orin Nano is the main brain of the entire system. It gives commands to the VESC which controls the Servo and the Brushless Motor on the F1tenth Vehicle. The NVIDIA Orin Nano also receives information from the LiDAR via Ethernet. All of these communication are done through ROS 2, we’ll go over how to set that up later on.
 
@@ -23,6 +22,5 @@ The Pit/Host laptop is is your main computer that’s used as remote access to t
 
 # Hardware Overview
 
-<img src="images/F1TENTH-1536x870.png"
-     alt="System hardware"
-     style="display:block; margin:0 auto; width:50%; height:auto;">
+<img src="images/F1TENTH-1536x870.png" alt="Hardware overview" style="display:block; margin:0 auto; width:60%; height:auto;">
+
