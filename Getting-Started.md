@@ -1,64 +1,96 @@
 
-## Setup and Installation
-###  Clone Workspace
-    git clone https://github.com/UIUC-Robotics/f1tenth_ws.git --recursive
-    
-    # or
+## Mount Batteries
+  1. Connect the 12V battery for NVIDIA Jetson NX and LiDAR sensor.
 
-    git clone https://github.com/UIUC-Robotics/f1tenth_ws.git
-    cd f1tenth_ws
-    git submodule update --init --recursive 
+<img src="images/nx_power-2048x1287.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
 
-### Build your ROS2 workspace
+    2. Connect the 11.1V Lipo battery for F1TENTH car and VESC
 
-    cd f1tenth_ws;
-    colcon build --symlink-install
+<img src="images/vesc_power-2048x1392.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
 
-### Run PurePursuit example code
+    3. The NVIDIA Jetson computer will boot automatically. Put the F1TENTH car on the ground and go to Host Computer Setup
+
+<img src="images/Weixin-Image_20231017223129-2048x1536.jpg" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;"> 
+
+
+<img src="images/flying_arena.jpg" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+
+
+<img src="images/vicon_cameras-1536x585.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+
+
+## Motion Capture Setup
+
+### Vicon System
+
+    1. Login the lab computer with your university netid and password.
+    2. Power on Vicon (you will hear fans spinning up) and open Vicon Tracker (cameras will boot up) on the desktop.
+    3. Choose the objects, namely car#.
+<img src="images/vicon_traker_f1tenth-1536x917.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+
+    4. Now, you should be able to see the F1tenth car in Vicon Tracker. Next, we need to publish the information, such as positions and orientations of car, to a shared router in real time. Then, a ROS node would be launched on the Jetson on the F1TENTH car to receive the those messages. In this way, the VICON system acts as the “indoor GPS” system.
+
+    5. Subscribe to position data using the motion capture tracking package. In your workspace launch the motion capture node. 
 ```
-# This will launch Joy Teleop + motion capture system
-ros2 launch f1tenth_control pure_pursuit.launch.py 
-```
-Now you should be able to control the car using the joy teleop.
-
-### To connect to Vicon using Motion Capture Tracking Package
-```
+cd your_ws
+source install/setup.bash
 ros2 launch motion_capture_tracking launch_3d_pose_publisher.py
+
+# check to see if you're getting odometry data
+ros2 topic echo /car#/odom
 ```
-### To launch teleop alone
-    ros2 launch f1tenth_stack bringup_launch.py 
-    # or
-    ros2 launch f1tenth_stack no_lidar_bringup_launch.py 
 
-### To launch sensors
-    # Starts all sensors without rviz visualization
-    ros2 launch f1tenth_control sensors_launch.py
-    # or
-    ros2 launch f1tenth_control sensors_launch.py start_cam:=true start_lidar:=true
-    # You can get visualization by running
-    ros2 launch f1tenth_control sensors_launch.py start_visualization:=true
+>[!NOTE]
+> You don't need to launch this with pure_pursuit.launch.py because it will start the node by default.
 
-### Dependencies
+### Optitrack System
 
-These are already setup for you
-- [librealsense sdk-v2.56.3](https://github.com/IntelRealSense/librealsense/blob/v2.56.3/doc/installation.md)
+modify the [config](https://github.com/UIUC-Robotics/motion_capture_tracking/blob/ros2/motion_capture_tracking/config/cfg.yaml)
 
-To install ros package dependencies using rosdep
-
-    cd f1tenth_ws
-    sudo rosdep init
-    rosdep update
-    rosdep install --from-paths src/f1tenth_* --ignore-src -r 
-
-you also will need
-    
-    sudo apt install ros-${ROS_DISTRO}-asio-cmake-module \
-    ros-${ROS_DISTRO}-serial-driver \
-    ros-${ROS_DISTRO}-vision-opencv
+`type: optitrack`  
+`hostname: 192.168.50.146`
 
 
+## PC Setup
+ 1. Connect your personal laptop to lab’s route.  
+    Wifi Name: ViconRouter5G  or ViconRouter2.4G  
+    Wifi Password: ViconRouter
+
+ 2. Use [VNC viewer](https://developer.nvidia.com/embedded/learn/tutorials/vnc-setup) software to connect NVIDIA Jetson computer remotely.  
+    Open RealVNC Viewer, choose File -> New connection
+ VNC viewer is also available on the Vicon System
+
+ 3. Alternatively use ssh (preferred)
+ ```
+ ssh -X car3@192.168.1.171
+ 
+ # if you don't need GUI you can disable X11 forwarding
+
+ ssh car3@192.168.1.171
+ ```
+ 4. If you have ubuntu22 or can run it on a docker container or have ros2 for Windows. You can subscribe to ros2 topics on your PC. You can run visualization by running this (image stream will still be slow).  
+ Make sure your ROS_DOMAIN_ID is the same as the car.
+ > [!NOTE] See the [f1tenth_simulator]() repo for ubuntu22 docker image.
+ ```
+ # On the car, check DOMAIN ID
+ echo $ROS_DOMAIN_ID
+ # or 
+ printenv | grep ROS
+
+ # On remote PC
+ export ROS_DOMAIN_ID=51
+ # check topics if nodes are up and running on car
+ ros2 topic list
+ ros2 launch f1tenth_control visualization_launch.py
+ ```
+ <img src="images/racecar_rviz-1536x789.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
 
 
+## To Launch pure pursuit demo
+```
+cd your_ws
+source install/setup.bash
+ros2 launch f1tenth_control pure_pursuit.launch.py car_name:=car#
+```
 
-
-
+ <img src="https://publish.illinois.edu/robotics-autonomy-resources/files/2023/11/F1TENTH-Demo.mp4" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
