@@ -2,21 +2,21 @@
 ## Mount Batteries
   1. Connect the 12V battery for NVIDIA Jetson NX and LiDAR sensor.
 
-<img src="images/nx_power-2048x1287.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+<img src="images/nx_power-2048x1287.png" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;">
 
     2. Connect the 11.1V Lipo battery for F1TENTH car and VESC
 
-<img src="images/vesc_power-2048x1392.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+<img src="images/vesc_power-2048x1392.png" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;">
 
     3. The NVIDIA Jetson computer will boot automatically. Put the F1TENTH car on the ground and go to Host Computer Setup
 
-<img src="images/Weixin-Image_20231017223129-2048x1536.jpg" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;"> 
+<img src="images/Weixin-Image_20231017223129-2048x1536.jpg" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;"> 
 
 
-<img src="images/flying_arena.jpg" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+<img src="images/flying_arena.jpg" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;">
 
 
-<img src="images/vicon_cameras-1536x585.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+<img src="images/vicon_cameras-1536x585.png" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;">
 
 
 ## Motion Capture Setup
@@ -26,7 +26,7 @@
     1. Login the lab computer with your university netid and password.
     2. Power on Vicon (you will hear fans spinning up) and open Vicon Tracker (cameras will boot up) on the desktop.
     3. Choose the objects, namely car#.
-<img src="images/vicon_traker_f1tenth-1536x917.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+<img src="images/vicon_traker_f1tenth-1536x917.png" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;">
 
     4. Now, you should be able to see the F1tenth car in Vicon Tracker. Next, we need to publish the information, such as positions and orientations of car, to a shared router in real time. Then, a ROS node would be launched on the Jetson on the F1TENTH car to receive the those messages. In this way, the VICON system acts as the “indoor GPS” system.
 
@@ -83,7 +83,7 @@ modify the [config](https://github.com/UIUC-Robotics/motion_capture_tracking/blo
  ros2 topic list
  ros2 launch f1tenth_control visualization_launch.py
  ```
- <img src="images/racecar_rviz-1536x789.png" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
+ <img src="images/racecar_rviz-1536x789.png" alt="System overview"      style="display:block; margin:0 auto; width:60%; height:auto;">
 
 
 ## To Launch pure pursuit demo
@@ -92,5 +92,3 @@ cd your_ws
 source install/setup.bash
 ros2 launch f1tenth_control pure_pursuit.launch.py car_name:=car#
 ```
-
- <img src="https://publish.illinois.edu/robotics-autonomy-resources/files/2023/11/F1TENTH-Demo.mp4" alt="System overview"      style="display:block; margin:0 auto; width:75%; height:auto;">
