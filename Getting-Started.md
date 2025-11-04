@@ -62,11 +62,11 @@ modify the [config](https://github.com/UIUC-Robotics/motion_capture_tracking/blo
 
  3. Alternatively use ssh (preferred)
  ```
- ssh -X car3@192.168.1.171
+ ssh -X orin@192.168.1.171
  
  # if you don't need GUI you can disable X11 forwarding
 
- ssh car3@192.168.1.171
+ ssh orin@192.168.1.171
  ```
  4. If you have ubuntu22 or can run it on a docker container or have ros2 for Windows. You can subscribe to ros2 topics on your PC. You can run visualization by running this (image stream will still be slow).  
  Make sure your ROS_DOMAIN_ID is the same as the car.
