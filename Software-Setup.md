@@ -23,7 +23,7 @@
 
 ```
 # This will launch Joy Teleop + motion capture system 
-ros2 launch f1tenth_control pure_pursuit.launch.py 
+ros2 launch f1tenth_control pure_pursuit.launch.py car_name:=car#
 ```
 
 Now you should be able to control the car using the joy teleop.
