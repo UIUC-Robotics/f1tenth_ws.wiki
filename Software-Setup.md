@@ -4,7 +4,7 @@
 
     extract ~/f1tenth_ws.tar.gz and rename.
 
-    # or
+    # or for latest updates
 
     git clone https://github.com/UIUC-Robotics/f1tenth_ws.git --recursive
 
@@ -37,11 +37,7 @@ ros2 launch motion_capture_tracking launch_3d_pose_publisher.py
 ### To launch teleop alone
 
     ros2 launch f1tenth_control teleop.launch.py
-    # or
-    ros2 launch f1tenth_stack bringup_launch.py
-    # or
-    ros2 launch f1tenth_stack no_lidar_bringup_launch.py
-
+    
 ### To launch sensors
 
     # Starts all sensors without rviz visualization
@@ -51,6 +47,19 @@ ros2 launch motion_capture_tracking launch_3d_pose_publisher.py
     # You can get visualization by running
     ros2 launch f1tenth_control sensors_launch.py start_visualization:=true
 
+### To connect your PC to the car using ros2.
+Set the domain id on your PC and the robot. The ROS_DOMAIN_ID ensures that ROS2 topics on the same network don't cross communicate.
+
+```
+export ROS_DOMAIN_ID=51 # car1
+export ROS_DOMAIN_ID=52 # car2
+export ROS_DOMAIN_ID=53 # car3
+```
+
+you can check your ROS_DOMAIN_ID by running
+```
+echo $ROS_DOMAIN_ID
+```
 ### Dependencies
 
 These are already setup for you
