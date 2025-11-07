@@ -8,7 +8,7 @@ This wiki will cover the following:
 2. [Background and Safety](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Background-and-Safety)
 3. [Software Setup](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Software-Setup)
 4. [Getting Started](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/Getting-Started)
-5. [F1tenth Simulator](https://github.com/UIUC-Robotics/f1tenth_ws/wiki/F1tenth-Simulator)
+5. [F1tenth Simulator](https://github.com/UIUC-Robotics/f1tenth_simulator?tab=readme-ov-file#f1tenth-simulator)
 
 # System Overview
 
