@@ -40,7 +40,7 @@ f1tenth_ws/
     ├── f1tenth_simulator/          # (Only on PC)F1tenth simulator with lidar
         
 ```
-## 4. How to use the Motion Capture System?
+## 4. How to use the Motion Capture System (If needed)?
     * see https://github.com/UIUC-Robotics/motion_capture_tracking
     • Vicon host ip is (currently) ‘192.168.1.2’ change in motion_capture_tracking config
     • Shutdown VICON completely when done, (go offline in tracker)
